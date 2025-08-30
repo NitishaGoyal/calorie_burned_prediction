@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calories Burned Predictor</title>
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Calories Predictor</a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container mt-5 d-flex justify-content-center">
+        <div class="form-box p-4 shadow rounded">
+
+            <h1 class="mb-4 text-center">Calories Burned Predictor</h1>
+
+            <form action="/predict" method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Gender (1 for Male, 0 for Female)</label>
+                    <input type="text" class="form-control" name="gender" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Age</label>
+                    <input type="text" class="form-control" name="age" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Height (cm)</label>
+                    <input type="text" class="form-control" name="height" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Weight (kg)</label>
+                    <input type="text" class="form-control" name="weight" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Duration of exercise (mins)</label>
+                    <input type="text" class="form-control" name="duration" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Heart Rate</label>
+                    <input type="text" class="form-control" name="heart_rate" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Body Temperature (°C)</label>
+                    <input type="text" class="form-control" name="body_temp" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 animate-btn">Predict</button>
+            </form>
+
+            {% if prediction_text %}
+            <div class="alert alert-success mt-4 text-center animate-result" role="alert">
+                {{ prediction_text }}
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</body>
+</html>

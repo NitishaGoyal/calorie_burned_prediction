@@ -1,0 +1,30 @@
+body {
+    background: linear-gradient(to right, #6dd5fa, #ffffff);
+    min-height: 100vh;
+}
+
+.form-box {
+    background-color: white;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.animate-btn {
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.animate-btn:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+
+.animate-result {
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
